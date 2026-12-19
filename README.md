@@ -38,7 +38,7 @@ A ferramenta foi executada fez as tentativas combinando os  usuarios e as senhas
 
 Uma recomendação de segurança para esse teste seria a criação de senhas mais fortes para o serviço e a troca de da utilização de ftp por sftp
 
-### Teste  : Ataque de Força bruta por Login WEB
+### Teste 3 : Ataque de Força bruta por Login WEB
 
 Esse teste teve o intuito de executar um ataque de força bruta em uma pagina web.
 
@@ -53,6 +53,27 @@ Obtendo sucesso :
 ![alt text](print3.png "resultado da tentativa do medusa")
 
 Indicando que conseguimos encontrar credenciais validas e ter acesso ao painel administrativo
+
+Nesse Caso é recomendado  que se implemente um bloqueio por tentativas de acesso
+
+### Teste 4 : Enumeração SMB e Password Spraying
+
+Esse teste teve um intuito de realizar a enumeração de serviçs smb e um ataque de password spraying
+
+Utilizando o comando : ```enum$linux -a <ip do alvo >``` conseguimos enummerar muitas informações do serviço smb , por exemplo o nome dos usuarios.
+
+Então criamos os arquivos smb_users.txt com o nome de usuarios e o arquivo senhas_spray.txt  com aos senhas , depois utilizamos o comando : ```medusa <ip do alvo> -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50``` teremos esse resultado:
+
+![alt text](print4.png "resultado da tentativa do medusa")
+
+Após isso para comprovar a validade das credenciais utilizamos o smbclient obtendo esse resultado :
+![alt text](print5.png "resultado da tentativa do medusa")
+O que indica que nossa credenciais são validas 
+
+A recomendação para esse caso seria o fortalecimento da segurança nesse serviço.
+
+
+
 
  
 
